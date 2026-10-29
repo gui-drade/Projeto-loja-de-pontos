@@ -1,6 +1,9 @@
 import './App.css'
+import LoginPage from './LoginPage'
+import {useState} from 'react'
 
 function App() {
+  const [isLoggedIn, setIsLoggedIn] = useState(false)
   const points: number = 100
   const rewards: { id: number; name: string; price: number }[] = [
      { id: 1, name: "Notebook", price: 50 },
@@ -8,24 +11,23 @@ function App() {
   { id: 3, name: "School backpack", price: 200 },
   ]
   return (
-  
-    <div>
-      
-      <h1> Welcome to the store</h1>
-      <section className="balance-card">
-        <p> You have <span className='points-style'>{points}</span> points available.</p>
-      </section>
-
-            <div className="store">
-              <ul className="rewards-list">
+     <div>
+      {isLoggedIn ? (
+        <div>
+          <h1> Welcome to the store points</h1>
+          <section className='points-section'>
+          <p> Your points <span className='points-style'>{points}</span></p>
+          </section>
+            <div className='store'>
+              <ul className='rewards-list'>
                 {rewards.map((reward) => (
-                  <li key={reward.id} className="card-reward">{reward.name} - {reward.price} points</li>
-
+                  <li key={reward.id} className='card-reward'> {reward.name} - {reward.price} points</li>
                 ))}
               </ul>
             </div>
-    </div>
-
+        </div>
+      ) : <LoginPage onLogin={() => setIsLoggedIn(true)} />}
+     </div>
   )
 }
 
