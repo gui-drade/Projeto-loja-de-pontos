@@ -12,9 +12,9 @@
         return (
 
 
-            <div className="login-Container">
-                <h1>Welcome to the store points</h1>
-                <h2> Login Page</h2>
+            <div className="login-container">
+
+                <div className="login-card">
 
                 <form className="login-form" onSubmit={(e) => {
                     e.preventDefault()
@@ -24,7 +24,7 @@
                     }
                     onLogin()
                 }}>
-                    <div className="login-form-fields">
+
                         <label htmlFor="UserName"> User Name:</label> 
                         <input id="UserName" type="text" placeholder="Exemplo: carinhaGenteFina123" value= {username} onChange={(e) => setUsername(e.target.value)}/>
 
@@ -39,10 +39,9 @@
 
                         <button type="submit">Login</button>
 
-
-                    </div>
                 </form>
-            </div>
+                </div>
+                    </div>
         )
     }
 
