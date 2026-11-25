@@ -28,8 +28,8 @@
         return (
 
 
-            <div className={`login-container ${userType}`}>
-                <h1>{userType === "student" ? "Student" : "Administrator"} Login </h1>
+            <div className={`login-container  ${userType} bg-white rounded-lg shadow-md p-5 max-w-sm mx-auto`}>
+                <h1 className="font-bold text-2xl text-gray-700 text-center mb-6 ">{userType === "student" ? "Student" : "Administrator "} Login </h1>
 
                 <div className="login-card">
 
@@ -40,22 +40,22 @@
                    }
                 }}>
 
-                        <label htmlFor={userType === "student" ? "UserName": "rgNumber"}>{userType === "student" ? "User Name" : "Registration Number"}</label> 
+                        <label htmlFor={userType === "student" ? "userName": "rgNumber"}>{userType === "student" ? "User Name" : "Registration Number"}</label> 
 
                     {userType === "student" ? (
 
-                        <input id="UserName" type="text" placeholder="Type your student name" value={username} onChange={(e) => setUsername(e.target.value)}/>
+                        <input id="userName" type="text" placeholder="Type your student name" value={username} onChange={(e) => setUsername(e.target.value)} className="max-w border border-gray-700 rounded-lg p-5 mb-2 "/>
                     ): 
                         ( <input id="rgNumber" type="text" placeholder="Type your registration number"
-                            value={rgNumber} onChange={(e) => setRgNumber(e.target.value)}/>)}
+                            value={rgNumber} onChange={(e) => setRgNumber(e.target.value)} className="w-full border border-gray-300 rounded-lg p-3 mb-4"/>)}
                         
 
                         <label htmlFor="email">Email:</label>
-                        <input  id="email" type="email" placeholder={userType === "student" ? "Exemplo: carinha@gmail.com" : "Exemplo: admin@gmail.com"} value= {email} onChange={(e) => setEmail(e.target.value)}/>
+                        <input  id="email" type="email" placeholder={userType === "student" ? "Exemplo: carinha@gmail.com" : "Exemplo: admin@gmail.com"} value= {email} onChange={(e) => setEmail(e.target.value)} className="w-full border border-gray-300 rounded-lg p-3 mb-4"/>
 
                         <label htmlFor="password">Password:</label>
 
-                        <input id="password" type="password" placeholder={userType === "student" ? "type your student password" : "type your administrator password"} value= {password} onChange={(e) => setPassword(e.target.value)}/>
+                        <input id="password" type="password" placeholder={userType === "student" ? "type your student password" : "type your administrator password"} value= {password} onChange={(e) => setPassword(e.target.value)} className="w-full border border-gray-300 rounded-lg p-3 mb-4"/>
 
                         {error && <p style={{ color: 'red'}}> {error}</p>}
                        
