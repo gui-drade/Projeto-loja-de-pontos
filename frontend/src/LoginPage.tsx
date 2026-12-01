@@ -28,8 +28,7 @@
         return (
 
 
-            <div className={`login-container  ${userType} bg-white rounded-lg shadow-md p-5 max-w-sm mx-auto`}>
-                <h1 className="font-bold text-2xl text-gray-700 text-center mb-6 ">{userType === "student" ? "Student" : "Administrator "} Login </h1>
+            <div className={`login-container  ${userType} bg-white rounded-lg shadow-md p-5 w-full max-w-md mx-auto`}>
 
                 <div className="login-card">
 
@@ -39,6 +38,7 @@
                     onLogin()
                    }
                 }}>
+                     <h2 className="font-bold text-2xl text-gray-700 text-center mb-6 ">{userType === "student" ? "Student" : "Administrator "} Login </h2>
 
                         <label htmlFor={userType === "student" ? "userName": "rgNumber"}>{userType === "student" ? "User Name" : "Registration Number"}</label> 
 
@@ -60,11 +60,12 @@
                         {error && <p style={{ color: 'red'}}> {error}</p>}
                        
 
-                        <button type="submit">{userType === "student" ? "Login as Student" : "Login as Administrator"}</button>
+                        <button type="submit" className="w-full bg-blue-600 text-white rounded-lg p-3 hover:bg-blue-700">{userType === "student" ? "Login as Student" : "Login as Administrator"}</button>
 
                 </form>
+                
                 </div>
-                    </div>
+                </div>
         )
     }
 
