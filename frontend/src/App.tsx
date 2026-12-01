@@ -4,10 +4,13 @@ import {useState} from 'react'
 
 function App() {
   const points: number = 100
-  const rewards: { id: number; name: string; price: number }[] = [
-  { id: 1, name: "Notebook", price: 50 },
-  { id: 2, name: "Pen set", price: 30 },
-  { id: 3, name: "School backpack", price: 200 },
+  const rewards: { id: number; name: string; price: number, image:string }[] = [
+  { id: 1, name: "Notebook", price: 50, image: "https://images.pexels.com/photos/12932629/pexels-photo-12932629.jpeg" },
+  { id: 2, name: "Pen set", price: 30, image: "https://images.pexels.com/photos/6187604/pexels-photo-6187604.jpeg" },
+  { id: 3, name: "School backpack", price: 200, image: "https://media.istockphoto.com/id/185332097/photo/backpack-isolated-on-a-white-background.jpg?s=1024x1024&w=is&k=20&c=NKTK_6RopzT2xKnbL0msW_JEizRjPo9Nzd6D123pbeI=" },
+  {id: 4, name:"Water bottle", price:20, image:"https://images.pexels.com/photos/7767754/pexels-photo-7767754.jpeg" },
+  {id: 5, name:"Lunchbox", price:40, image:"https://images.pexels.com/photos/5971972/pexels-photo-5971972.jpeg" },
+  {id: 6, name:"Calculator", price:80, image:"https://pixabay.com/images/download/alexanderstein-calculator-168360_1920.jpg" },
   ]
   const [userType,setUserType] = useState<"student" | "admin">("student")
   const [userLoggedIn, setUserLoggedIn] = useState<"" | "student" | "admin">("")
@@ -37,6 +40,7 @@ function App() {
 
               <li key={reward.id}  className="bg-gray-200 rounded-xl p-4 shadow-md hover:shadow-lg transition-shadow duration-300 border border-gray-200 ">
                <h2 className="bg-white rounded-xl p-4  shadow-md  border border-blue-500">{reward.name}</h2> 
+               <img src={reward.image} alt={reward.name}  className="w-full h-40 object-cover rounded-lg"></img>
                <span className="text-gray-500 text-lg font-bold"> Price:</span>
                 <p className="text-black text-xl">{reward.price} points </p>
               </li>
